@@ -4,5 +4,8 @@ services:
     env: node
     plan: free
     autoDeploy: true
-    buildCommand: npm install --include=dev && npm run build
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+    buildCommand: npm ci && npm run build
     startCommand: npm run start
